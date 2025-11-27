@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Game - React Components Demo</title>
+  <link rel="stylesheet" href="components/styles.css">
+</head>
+<body>
+  <div id="root"></div>
+  
+  <!-- 
+    To use this demo:
+    
+    1. Install dependencies:
+       npm install react react-dom
+    
+    2. Set up a bundler (e.g., Webpack, Parcel, or Vite):
+       npm install -D parcel
+    
+    3. Create an entry file (app.js):
+       const React = require('react');
+       const ReactDOM = require('react-dom/client');
+       const Game = require('./components/Game');
+       
+       const root = ReactDOM.createRoot(document.getElementById('root'));
+       root.render(<Game pairCount={8} />);
+    
+    4. Add to package.json scripts:
+       "dev": "parcel demo.html"
+       "build": "parcel build demo.html"
+    
+    5. Run:
+       npm run dev
+    
+    Or use the standalone example.html for a non-React demo.
+  -->
+  
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

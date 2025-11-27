@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Game - Integrated with Backend</title>
+  <link rel="stylesheet" href="components/styles.css">
+</head>
+<body>
+  <div id="root"></div>
+  
+  <!-- 
+    Integrated Memory Game Demo
+    
+    This demo shows the full integration between:
+    - React frontend components
+    - GameEngine with seeded shuffling
+    - Express backend API
+    
+    Prerequisites:
+    1. Backend server must be running:
+       npm run server
+    
+    2. Set up a bundler (Webpack/Parcel/Vite):
+       npm install -D parcel
+    
+    3. Create app-integrated.js:
+       
+       const React = require('react');
+       const ReactDOM = require('react-dom/client');
+       const { GameWithAPI } = require('./components');
+       
+       const root = ReactDOM.createRoot(document.getElementById('root'));
+       root.render(<GameWithAPI pairCount={8} />);
+    
+    4. Add to package.json scripts:
+       "dev:integrated": "parcel demo-integrated.html"
+    
+    5. Run:
+       npm run dev:integrated
+    
+    Features:
+    - ✅ Server-generated game seeds
+    - ✅ Score submission to backend
+    - ✅ Live leaderboard (top 5)
+    - ✅ Game timer
+    - ✅ Responsive design
+    - ✅ Error handling
+    
+    API Endpoints Used:
+    - POST /api/game/new        - Get game config with seed
+    - POST /api/game/score      - Submit score
+    - GET  /api/game/leaderboard - Fetch top scores
+  -->
+  
+  <script type="module" src="./app-integrated.js"></script>
+  
+  <noscript>
+    <div style="text-align: center; padding: 50px;">
+      <h2>JavaScript Required</h2>
+      <p>Please enable JavaScript to play the Memory Game.</p>
+    </div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameEngine Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+    button { margin: 5px; padding: 10px 20px; cursor: pointer; }
+    .card-grid { display: grid; grid-template-columns: repeat(4, 100px); gap: 10px; margin: 20px 0; }
+    .card { width: 100px; height: 100px; border: 2px solid #333; display: flex; align-items: center; 
+            justify-content: center; cursor: pointer; font-size: 24px; background: #f0f0f0; }
+    .card.flipped { background: #4CAF50; color: white; }
+    .card.matched { background: #2196F3; color: white; cursor: default; }
+    .stats { margin: 20px 0; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>GameEngine Demo</h1>
+  
+  <div class="controls">
+    <button onclick="startGame()">Start Game</button>
+    <button onclick="resetGame()">Reset</button>
+  </div>
+  
+  <div class="stats">
+    <div>Moves: <span id="moves">0</span></div>
+    <div>Matched Pairs: <span id="matched">0</span></div>
+    <div>Status: <span id="status">Not started</span></div>
+  </div>
+  
+  <div id="grid" class="card-grid"></div>
+
+  <script src="GameEngine.js"></script>
+  <script>
+    const engine = new GameEngine();
+    let canFlip = true;
+
+    function startGame() {
+      const state = engine.start(8);
+      renderGame(state);
+    }
+
+    function resetGame() {
+      const state = engine.reset();
+      renderGame(state);
+    }
+
+    function flipCard(cardId) {
+      if (!canFlip) return;
+      
+      const state = engine.flip(cardId);
+      renderGame(state);
+
+      // Handle mismatch - wait then reset
+      if (state.isMismatched) {
+        canFlip = false;
+        setTimeout(() => {
+          const newState = engine.resetFlippedCards();
+          renderGame(newState);
+          canFlip = true;
+        }, 1000);
+      }
+    }
+
+    function renderGame(state) {
+      // Update stats
+      document.getElementById('moves').textContent = state.moves;
+      document.getElementById('matched').textContent = state.matchedPairs;
+      
+      if (state.gameOver) {
+        document.getElementById('status').textContent = `Game Over! Won in ${state.moves} moves`;
+      } else if (state.gameStarted) {
+        document.getElementById('status').textContent = 'Playing';
+      } else {
+        document.getElementById('status').textContent = 'Not started';
+      }
+
+      // Render cards
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      
+      state.cards.forEach(card => {
+        const cardEl = document.createElement('div');
+        cardEl.className = 'card';
+        if (card.matched) cardEl.classList.add('matched');
+        else if (card.flipped) cardEl.classList.add('flipped');
+        
+        cardEl.textContent = (card.flipped || card.matched) ? card.value : '?';
+        cardEl.onclick = () => flipCard(card.id);
+        grid.appendChild(cardEl);
+      });
+    }
+
+    // Initialize display
+    renderGame(engine.getState());
+  </script>
+</body>
+</html>
